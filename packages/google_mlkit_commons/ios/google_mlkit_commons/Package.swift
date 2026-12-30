@@ -24,9 +24,9 @@ let package = Package(
             name: "google_mlkit_commons",
             dependencies: [
                 .product(name: "FlutterFramework", package: "FlutterFramework"),
-                // google-mlkit-swiftpm does not expose standalone MLKitVision or MLKitCommon
-                // library products.
-                .product(name: "MLKitBarcodeScanning", package: "google-mlkit-swiftpm")
+                // FaceDetection already supplies MLKitVision and MLKitCommon for this app.
+                // Reuse it to avoid linking the unused BarcodeScanning SDK.
+                .product(name: "MLKitFaceDetection", package: "google-mlkit-swiftpm")
             ],
             path: "Sources/google_mlkit_commons"
         )
